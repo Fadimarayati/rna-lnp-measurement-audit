@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#edf0e9" />
+    <title>Measurement Audit · Triloom Bio</title>
+    <link rel="icon" href="/triloom.png" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/curation.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to workspace</a>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <img src="/triloom.png" alt="" /><span>Triloom Bio</span>
+        </div>
+        <span class="divide"></span
+        ><span class="product">Measurement Audit</span
+        ><span class="local"><i></i> Local workspace</span>
+      </div>
+      <nav aria-label="Workspace">
+        <div class="tabs">
+          <button data-view="audit" aria-current="page">Audit desk</button
+          ><button data-view="library">Evidence library</button
+          ><button data-view="matrix">Pair atlas</button
+          ><button data-view="reviews">Review ledger</button>
+        </div>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <p role="status">Opening local evidence library…</p>
+    </main>
+    <dialog id="dialog">
+      <div class="dialog-inner">
+        <button class="close" id="close" aria-label="Close dialog">×</button>
+        <div id="modal"></div>
+      </div>
+    </dialog>
+    <footer>
+      <span>Triloom Bio</span
+      ><span>RNA–LNP measurement audit · Private prototype</span>
+    </footer>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </body>
+</html>
