@@ -4,4 +4,7 @@ __pycache__/
 *.sqlite*
 *.audit.json
 .venv/
-
+reviewer-*-final*.json
+reviewer-*-draft*.json
+reviewer-?.html
+coordinator.json
