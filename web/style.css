@@ -945,3 +945,16 @@ legend {
     break-inside: avoid;
   }
 }
+
+/* The instrument uses a single plain-text type treatment at every viewport. */
+html, body, body *, body *::before, body *::after, ::placeholder, ::file-selector-button {
+  font: normal 14px/1.5 ui-monospace, Consolas, "Liberation Mono", monospace !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+}
+.tabs { flex-wrap: wrap; }
+.mapscr table { width: max-content; }
+.mapscr th { min-width: 28px; }
+.rule { grid-template-columns: minmax(3.4em,auto) minmax(8em,1fr) 3fr; }
+@media (max-width:600px){.rule{grid-template-columns:auto 1fr}.control{max-width:100%}.brand{white-space:normal}}

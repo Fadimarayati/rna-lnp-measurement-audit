@@ -1,0 +1,655 @@
+{
+  "version": "pilot-01",
+  "papers": [
+    {
+      "id": "sc",
+      "author": "Schober et al.",
+      "year": 2024,
+      "title": "A careful look at lipid nanoparticle characterization: analysis of benchmark formulations for encapsulation of RNA cargo size gradient",
+      "journal": "Scientific Reports",
+      "doi": "10.1038/s41598-024-52685-1",
+      "url": "https://www.nature.com/articles/s41598-024-52685-1#Fig3"
+    },
+    {
+      "id": "gu",
+      "author": "Guerrini et al.",
+      "year": 2025,
+      "title": "Challenges in Measuring In Vitro Activity of LNP-mRNA Therapeutics",
+      "journal": "International Journal of Molecular Sciences",
+      "doi": "10.3390/ijms26178152",
+      "url": "https://www.mdpi.com/1422-0067/26/17/8152"
+    },
+    {
+      "id": "ts",
+      "author": "Tsalmpouris et al.",
+      "year": 2025,
+      "title": "Anion Exchange Chromatography to Determine mRNA Encapsulation in Lipid Nanoparticles",
+      "journal": "Analytical Chemistry",
+      "doi": "10.1021/acs.analchem.5c03299",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12424022/"
+    },
+    {
+      "id": "ma",
+      "author": "Malburet et al.",
+      "year": 2023,
+      "title": "Taylor Dispersion Analysis to support lipid-nanoparticle formulations for mRNA vaccines",
+      "journal": "Gene Therapy",
+      "doi": "10.1038/s41434-022-00370-1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9628342/"
+    },
+    {
+      "id": "mo",
+      "author": "Maurer et al.",
+      "year": 2025,
+      "title": "Proof of Concept Application of Hydrophilic Interaction Chromatography for Direct Online Disruption of Lipid Nanoparticles, Intact mRNA Analysis, and Measure of Encapsulation Efficiency",
+      "journal": "Analytical Chemistry",
+      "doi": "10.1021/acs.analchem.5c00565",
+      "url": "https://doi.org/10.1021/acs.analchem.5c00565"
+    },
+    {
+      "id": "ch",
+      "author": "Chen et al.",
+      "year": 2025,
+      "title": "Structural characterization of mRNA lipid nanoparticles (LNPs) in the presence of mRNA-free LNPs",
+      "journal": "Journal of Controlled Release",
+      "doi": "10.1016/j.jconrel.2025.114082",
+      "url": "https://doi.org/10.1016/j.jconrel.2025.114082"
+    }
+  ],
+  "claims": [
+    {
+      "id": "S1",
+      "paper": "sc",
+      "sample": "96-base RNA example",
+      "group": "96-base RNA example",
+      "stage": "Final assayed sample",
+      "cargo": "96-base RNA",
+      "assay": "RiboGreen differential fluorescence",
+      "selection": "Bulk RNA accessibility",
+      "label": "Encapsulation efficiency",
+      "metric": "rna_fraction",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        96
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Figure 3, accompanying results, 96-base example",
+      "note": "Reference pool is total RNA measured in the recovered sample."
+    },
+    {
+      "id": "S2",
+      "paper": "sc",
+      "sample": "96-base RNA example",
+      "group": "96-base RNA example",
+      "stage": "Final assayed sample",
+      "cargo": "96-base RNA",
+      "assay": "RiboGreen differential fluorescence",
+      "selection": "Bulk RNA accessibility",
+      "label": "Input-normalized EE",
+      "metric": "unspecified",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        8
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Figure 3, accompanying results, same 96-base example",
+      "note": "Reference pool is RNA put into the preparation."
+    },
+    {
+      "id": "S3",
+      "paper": "sc",
+      "sample": "Full panel in abstract",
+      "group": "Full panel in abstract",
+      "stage": "Final assayed sample",
+      "cargo": "Mixed-length RNA panel",
+      "assay": "RiboGreen differential fluorescence",
+      "selection": "Bulk RNA accessibility",
+      "label": "Conventional EE",
+      "metric": "rna_fraction",
+      "stat": "across-sample bound",
+      "kind": "lower_open",
+      "values": [
+        85
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Abstract, across-formulation summary",
+      "note": "The abstract summarizes multiple cargo types and preparations."
+    },
+    {
+      "id": "G1",
+      "paper": "gu",
+      "sample": "LNP-1",
+      "group": "LNP-1",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "RiboGreen differential fluorescence",
+      "selection": "Bulk RNA accessibility",
+      "label": "Encapsulation yield",
+      "metric": "unspecified",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        95
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Table 1, LNP-1 row; methods §4.2.2",
+      "note": "Encapsulated RNA was referenced to the RNA input."
+    },
+    {
+      "id": "G2",
+      "paper": "gu",
+      "sample": "LNP-2",
+      "group": "LNP-2",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "RiboGreen differential fluorescence",
+      "selection": "Bulk RNA accessibility",
+      "label": "Encapsulation yield",
+      "metric": "unspecified",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        99
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Table 1, LNP-2 row; methods §4.2.2",
+      "note": "Encapsulated RNA was referenced to the RNA input."
+    },
+    {
+      "id": "G3",
+      "paper": "gu",
+      "sample": "LNP-3",
+      "group": "LNP-3",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "RiboGreen differential fluorescence",
+      "selection": "Bulk RNA accessibility",
+      "label": "Encapsulation yield",
+      "metric": "unspecified",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        99
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Table 1, LNP-3 row; methods §4.2.2",
+      "note": "Encapsulated RNA was referenced to the RNA input."
+    },
+    {
+      "id": "G4",
+      "paper": "gu",
+      "sample": "LNP-4",
+      "group": "LNP-4",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "RiboGreen differential fluorescence",
+      "selection": "Bulk RNA accessibility",
+      "label": "Encapsulation yield",
+      "metric": "unspecified",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        13
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Table 1, LNP-4 row; methods §4.2.2",
+      "note": "Encapsulated RNA was referenced to the RNA input."
+    },
+    {
+      "id": "G5",
+      "paper": "gu",
+      "sample": "LNP-4",
+      "group": "LNP-4",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "RiboGreen differential fluorescence",
+      "selection": "Bulk RNA accessibility",
+      "label": "Encapsulation yield in results",
+      "metric": "unspecified",
+      "stat": "estimate",
+      "kind": "approx",
+      "values": [
+        13
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Results §2.1, LNP-4; methods §4.2.2",
+      "note": "The prose gives an approximate value for the Table 1 sample."
+    },
+    {
+      "id": "M1",
+      "paper": "ma",
+      "sample": "F1",
+      "group": "F1",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "Taylor dispersion fluorescence",
+      "selection": "Free and total RNA fluorescence profiles",
+      "label": "Encapsulation efficiency",
+      "metric": "rna_fraction",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        79
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Figure 5 discussion, F1; paragraph reporting both assays",
+      "note": "RNA was assayed in intact and disrupted material."
+    },
+    {
+      "id": "M2",
+      "paper": "ma",
+      "sample": "F1",
+      "group": "F1",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "RiboGreen differential fluorescence",
+      "selection": "Bulk RNA accessibility",
+      "label": "Encapsulation efficiency",
+      "metric": "rna_fraction",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        75
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Figure 5 discussion, F1; paragraph reporting both assays",
+      "note": "RNA was assayed in intact and disrupted material."
+    },
+    {
+      "id": "M3",
+      "paper": "ma",
+      "sample": "F3",
+      "group": "F3",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "Taylor dispersion fluorescence",
+      "selection": "Free and total RNA fluorescence profiles",
+      "label": "Encapsulation efficiency",
+      "metric": "rna_fraction",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        95
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Figure 5 discussion, F3; paragraph reporting both assays",
+      "note": "RNA was assayed in intact and disrupted material."
+    },
+    {
+      "id": "M4",
+      "paper": "ma",
+      "sample": "F3",
+      "group": "F3",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "RiboGreen differential fluorescence",
+      "selection": "Bulk RNA accessibility",
+      "label": "Encapsulation efficiency",
+      "metric": "rna_fraction",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        94
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Figure 5 discussion, F3; paragraph reporting both assays",
+      "note": "RNA was assayed in intact and disrupted material."
+    },
+    {
+      "id": "T1",
+      "paper": "ts",
+      "sample": "Orange-star sample",
+      "group": "Orange-star sample",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "Anion-exchange chromatography",
+      "selection": "Free and total RNA chromatographic signals",
+      "label": "Encapsulation efficiency",
+      "metric": "rna_fraction",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        94.8
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Figures 6–7, orange star; interpretation of surface mRNA",
+      "note": "The authors report both assay values for the orange-star sample."
+    },
+    {
+      "id": "T2",
+      "paper": "ts",
+      "sample": "Orange-star sample",
+      "group": "Orange-star sample",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "RiboGreen differential fluorescence",
+      "selection": "Bulk RNA accessibility",
+      "label": "Encapsulation efficiency",
+      "metric": "rna_fraction",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        77
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Figures 6–7, orange star; interpretation of surface mRNA",
+      "note": "The authors report both assay values for the orange-star sample."
+    },
+    {
+      "id": "T3",
+      "paper": "ts",
+      "sample": "Blue-square sample",
+      "group": "Blue-square sample",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "RiboGreen differential fluorescence",
+      "selection": "Bulk RNA accessibility",
+      "label": "Encapsulation efficiency",
+      "metric": "rna_fraction",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        97
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Figure 6 discussion, blue square, RiboGreen result",
+      "note": "The authors identify this sample with a blue square in Figure 6."
+    },
+    {
+      "id": "J1",
+      "paper": "mo",
+      "sample": "In-development drug product",
+      "group": "In-development drug product",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "Hydrophilic interaction chromatography",
+      "selection": "Free and total RNA chromatographic signals",
+      "label": "Encapsulation efficiency",
+      "metric": "rna_fraction",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        95.7
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Figure 5 discussion, same batch, Hydrophilic interaction chromatography",
+      "note": "The reported product contains two RNA species."
+    },
+    {
+      "id": "J2",
+      "paper": "mo",
+      "sample": "In-development drug product",
+      "group": "In-development drug product",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "RiboGreen differential fluorescence",
+      "selection": "Bulk RNA accessibility",
+      "label": "Encapsulation efficiency",
+      "metric": "rna_fraction",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        94
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Figure 5 discussion, same batch, RiboGreen differential fluorescence",
+      "note": "The reported product contains two RNA species."
+    },
+    {
+      "id": "J3",
+      "paper": "mo",
+      "sample": "In-development drug product",
+      "group": "In-development drug product",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "Ion-exchange chromatography",
+      "selection": "Free and total RNA chromatographic signals",
+      "label": "Encapsulation efficiency",
+      "metric": "rna_fraction",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        96.7
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Figure 5 discussion, same batch, Ion-exchange chromatography",
+      "note": "The reported product contains two RNA species."
+    },
+    {
+      "id": "C1",
+      "paper": "ch",
+      "sample": "Raw mRNA-LNP sample",
+      "group": "Raw mRNA-LNP sample",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "Nano-flow cytometry",
+      "selection": "RNA signal in detected particle events",
+      "label": "mRNA-free particle fraction",
+      "metric": "negative",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        27.7
+      ],
+      "spread": 4,
+      "spread_type": "As labeled in Figure 4a",
+      "binary": true,
+      "locator": "Figure 4a, labeled gate",
+      "note": "The two populations in the plotted event set are separated by RNA fluorescence."
+    },
+    {
+      "id": "C2",
+      "paper": "ch",
+      "sample": "Raw mRNA-LNP sample",
+      "group": "Raw mRNA-LNP sample",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "Nano-flow cytometry",
+      "selection": "RNA signal in detected particle events",
+      "label": "mRNA-loaded particle fraction",
+      "metric": "positive",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        72.3
+      ],
+      "spread": 4,
+      "spread_type": "As labeled in Figure 4a",
+      "binary": true,
+      "locator": "Figure 4a, labeled gate",
+      "note": "The two populations in the plotted event set are separated by RNA fluorescence."
+    },
+    {
+      "id": "C3",
+      "paper": "ch",
+      "sample": "Raw mRNA-LNP sample",
+      "group": "Raw mRNA-LNP sample",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "RiboGreen differential fluorescence",
+      "selection": "Bulk RNA accessibility",
+      "label": "Encapsulation efficiency",
+      "metric": "rna_fraction",
+      "stat": "estimate",
+      "kind": "unextracted",
+      "values": [],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Figure 1d, raw mRNA-LNP bar",
+      "note": "The graph reports bulk encapsulation. A numerical transcription is pending."
+    },
+    {
+      "id": "T4",
+      "paper": "ts",
+      "sample": "Blue-square sample",
+      "group": "Blue-square sample",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "Anion-exchange chromatography",
+      "selection": "Free and total RNA chromatographic signals",
+      "label": "Encapsulation efficiency",
+      "metric": "rna_fraction",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        95.1
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Figure 6 discussion, blue square, AEX result",
+      "note": "The authors identify this sample with a blue square in Figure 6."
+    },
+    {
+      "id": "T5",
+      "paper": "ts",
+      "sample": "Blue-square sample",
+      "group": "Blue-square sample",
+      "stage": "Final assayed sample",
+      "cargo": "mRNA",
+      "assay": "RiboGreen differential fluorescence",
+      "selection": "Bulk RNA accessibility",
+      "label": "Encapsulation efficiency",
+      "metric": "rna_fraction",
+      "stat": "estimate",
+      "kind": "point",
+      "values": [
+        97
+      ],
+      "spread": null,
+      "spread_type": "",
+      "binary": false,
+      "locator": "Figure 7, blue trace, RiboGreen annotation",
+      "note": "The blue trace corresponds to the blue-square sample from Figure 6."
+    }
+  ],
+  "pairs": [
+    [
+      "S1",
+      "S2"
+    ],
+    [
+      "G1",
+      "M3"
+    ],
+    [
+      "G2",
+      "G3"
+    ],
+    [
+      "G4",
+      "G5"
+    ],
+    [
+      "S2",
+      "G1"
+    ],
+    [
+      "M1",
+      "M2"
+    ],
+    [
+      "M3",
+      "M4"
+    ],
+    [
+      "T1",
+      "T2"
+    ],
+    [
+      "J1",
+      "J3"
+    ],
+    [
+      "J1",
+      "J2"
+    ],
+    [
+      "M4",
+      "J2"
+    ],
+    [
+      "M2",
+      "T2"
+    ],
+    [
+      "T1",
+      "J3"
+    ],
+    [
+      "S3",
+      "M3"
+    ],
+    [
+      "C1",
+      "C2"
+    ],
+    [
+      "C2",
+      "M2"
+    ],
+    [
+      "C3",
+      "C2"
+    ],
+    [
+      "T3",
+      "J2"
+    ],
+    [
+      "M1",
+      "M3"
+    ],
+    [
+      "G1",
+      "G2"
+    ],
+    [
+      "T3",
+      "T4"
+    ],
+    [
+      "T3",
+      "T5"
+    ]
+  ]
+}

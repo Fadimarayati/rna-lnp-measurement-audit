@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RNA–LNP independent review</title>
+<style>
+*{box-sizing:border-box;font:normal 14px/1.5 ui-monospace,Consolas,monospace}
+body{background:#f6f7f3;color:#202c24;max-width:1050px;margin:auto;padding:1.2rem}fieldset,article,details,section{border:1px solid #adb7ab;padding:.85rem;margin:.8rem 0}
+button,select,input,textarea{color:inherit;background:white;border:1px solid #8c998d;padding:.4rem;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.5}a{color:#17543a}p{margin:.5rem 0}label{display:block;margin:.6rem 0}textarea,input[type=text]{width:100%}textarea{min-height:5rem}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.pair article{margin:.2rem 0;overflow-wrap:anywhere}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #19583d}
+#notice{min-height:1.5rem}button,input,select,textarea{border-radius:0}@media(max-width:620px){.pair{grid-template-columns:1fr}body{padding:.6rem}}
+</style></head><body>
+<h1>RNA–LNP measurement review</h1>
+<p id="assignment"></p>
+<details open><summary>Review instructions</summary>
+<p>Judge whether these two reported results can be interpreted as numerical measurements on a common basis. Use the source links to check the publication, sample, denominator, units, assay and summary statistic. Record any arithmetic conversion. Mark repeated observations in your rationale.</p>
+<p>Directly comparable means the reported quantities and scales align for a descriptive comparison, including a documented exact conversion. Conditional means a specific assumption about the population or method is needed. Different quantities means the endpoints, denominators or statistical quantities are incompatible. Insufficient evidence means that the available source evidence cannot establish a common numerical basis.</p>
+<p>Work independently. You may inspect the original papers. Use the rationale field to identify an extraction error or missing evidence. Each return needs a decision, a rationale and a source locator for every case. Save a draft before closing. When you finish, return only your final JSON file to the coordinator privately.</p></details>
+<div><button id="prev">Previous</button> <select id="jump" aria-label="Select case"></select> <button id="next">Next</button> <span id="progress" aria-live="polite"></span></div>
+<div id="cards" class="pair"></div>
+<label>Your judgment <select id="decision"><option value="">Select a judgment</option><option value="direct">Directly comparable</option><option value="conditional">Conditional comparison</option><option value="different">Different quantities</option><option value="unresolved">Insufficient evidence</option></select></label>
+<label>Reason for your judgment <textarea maxlength="4000" id="rationale"></textarea></label>
+<label>Decisive source location or missing evidence <input type="text" maxlength="4000" id="locator"></label>
+<button id="draft">Save draft</button> <button id="final">Export final return</button>
+<label>Resume a saved draft <input id="resume" type="file" accept=".json"></label>
+<p role="status" id="notice"></p>
+<script type="application/json" id="payload">__PACKET_DATA__</script>
+<script>
+"use strict";
+const packet=JSON.parse(document.getElementById("payload").textContent);
+const byId=id=>document.getElementById(id);
+const choices=["direct","conditional","different","unresolved"];
+const blank=()=>({decision:"",rationale:"",locator:""});
+const answers=Object.fromEntries(packet.cases.map(c=>[c.id,blank()]));
+let position=0,dirty=false;
+const ok=row=>choices.includes(row.decision)&&row.rationale.trim()&&row.locator.trim();
+const fields=["decision","rationale","locator"];
+const notice=message=>byId("notice").textContent=message;
+function tally(){
+ const count=Object.values(answers).filter(ok).length;
+ byId("progress").textContent=count+" / "+packet.cases.length+" complete";
+ byId("final").disabled=count!==packet.cases.length;
+}
+function line(parent,text){
+ const p=document.createElement("p");p.textContent=text;parent.append(p);
+}
+function render(){
+ const current=packet.cases[position];
+ byId("cards").replaceChildren();
+ current.records.forEach((r,i)=>{
+   const card=document.createElement("article");card.setAttribute("aria-label",i?"Claim B":"Claim A");
+   line(card,(i?"B":"A")+" / "+r.claim+" / "+r.value);
+   line(card,r.sample+" / "+r.method);line(card,r.context);line(card,r.citation+" / "+r.paper);
+   line(card,r.locator);const link=document.createElement("a");link.href=r.source;link.target="_blank";link.rel="noreferrer noopener";link.textContent="Open original paper";card.append(link);byId("cards").append(card);
+ });
+ fields.forEach(k=>byId(k).value=answers[current.id][k]);byId("jump").value=position;
+ byId("prev").disabled=position===0;byId("next").disabled=position===packet.cases.length-1;tally();
+}
+for(const k of fields)byId(k).addEventListener("input",()=>{answers[packet.cases[position].id][k]=byId(k).value;dirty=true;tally()});
+byId("jump").onchange=e=>{position=Number(e.target.value);render()};
+byId("prev").onclick=()=>{position--;render()};byId("next").onclick=()=>{position++;render()};
+function save(status){
+ if(status==="final"&&!Object.values(answers).every(ok))return;
+ const obj={run:packet.run,slot:packet.slot,packet:packet.packet,status,answers};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download="reviewer-"+packet.slot+"-"+status+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ dirty=false;notice(status==="final"?"Final return exported.":"Draft exported.");
+}
+byId("draft").onclick=()=>save("draft");byId("final").onclick=()=>save("final");
+byId("resume").onchange=async e=>{
+ try{
+  const f=e.target.files[0];if(!f)return;
+  const x=JSON.parse(await f.text());
+  if(x.status!=="draft"||x.run!==packet.run||x.packet!==packet.packet||x.slot!==packet.slot||Object.keys(x.answers).length!==packet.cases.length)throw Error();
+  for(const {id} of packet.cases){
+   const r=x.answers[id];if(!r||!["",...choices].includes(r.decision)||fields.some(k=>typeof r[k]!=="string"||r[k].length>4000))throw Error();
+  }
+  if(dirty&&!confirm("Replace current edits with this saved draft?"))return;
+  for(const {id} of packet.cases)answers[id]=x.answers[id];dirty=false;render();notice("Draft restored.");
+ }catch{notice("This file is not a valid draft for this packet.")}finally{e.target.value=""}
+};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=""}};
+byId("assignment").textContent="Reviewer "+packet.slot+" / private independent assessment";
+packet.cases.forEach((c,i)=>byId("jump").add(new Option("Case "+(i+1),i)));render();
+</script></body></html>

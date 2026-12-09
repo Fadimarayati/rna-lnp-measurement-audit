@@ -374,20 +374,20 @@
   function exportAudit() {
     const p = state.packet;
     openDialog(
-      `<div class="eyebrow">Local export</div><h2>Export this audit</h2><p>The replay packet contains both evidence records, source citations, every rule result and a SHA-256 checksum. The reading copy gives the same decision in Markdown.</p><p class="hint code">${escape(state.a)} × ${escape(state.b)} · v${escape(p.engine)}</p><div class="button-row">${button("json", "Save replay packet", "primary")}${button("md", "Save reading copy")}</div>`,
+      `<div class="eyebrow">Local export</div><h2>Export this audit</h2><p>The replay packet contains both evidence records, source citations, every rule result and a SHA-256 checksum. The reading copy gives the same decision in plain text.</p><p class="hint code">${escape(state.a)} × ${escape(state.b)} · v${escape(p.engine)}</p><div class="button-row">${button("json", "Save replay packet", "primary")}${button("txt", "Save reading copy")}</div>`,
     );
   }
-  function markdown(p) {
+  function readingCopy(p) {
     const r = p.result;
     return [
-      `# RNA–LNP measurement audit`,
+      `RNA–LNP measurement audit`,
       `${r.title}. ${r.summary}`,
       `Engine ${p.engine} · Catalog ${p.catalog_version}`,
       ...p.claims.map((c, i) => {
         const m = metric(c);
-        return `## Claim ${i ? "B" : "A"} · ${c.id}\n\n${c.label} — ${getClaim(c.id).display}\n\n${m.numerator} / ${m.denominator}.\n\n${c.note}\n\n${cite(c)}. ${paper(c).title}. ${c.locator}. ${paper(c).url}`;
+        return `Claim ${i ? "B" : "A"} · ${c.id}\n\n${c.label} — ${getClaim(c.id).display}\n\n${m.numerator} / ${m.denominator}.\n\n${c.note}\n\n${cite(c)}. ${paper(c).title}. ${c.locator}. ${paper(c).url}`;
       }),
-      "## Decision trace",
+      "Decision trace",
       ...r.trace.map(
         (x) => `- ${x.code} · ${x.dimension} (${x.state}). ${x.reason}`,
       ),
@@ -583,14 +583,22 @@
           );
           dlg.close();
           break;
-        case "md":
+        case "txt":
           download(
-            `${state.a}-${state.b}.md`,
-            markdown(state.packet),
-            "text/markdown",
+            `${state.a}-${state.b}.txt`,
+            readingCopy(state.packet),
+            "text/plain",
           );
           dlg.close();
           break;
+        case "validation": {
+          const state = await api("/api/validation");
+          const controls = state.ready
+            ? '<p><a href="/packets/A" download="reviewer-A.html">Download reviewer A</a> / <a href="/packets/B" download="reviewer-B.html">Download reviewer B</a></p>'
+            : '<p>Prepare the two packets from the repository folder with python blind_review.py prepare.</p>';
+          openDialog('<h2>Independent validation study</h2><p>Each scientist receives the same 22 source-linked pairs in a separate offline file. The engine decisions are frozen before review. Send each scientist only their assigned file.</p>' + controls + '<p>Reviewers can save and resume drafts. After both final returns arrive, run python blind_review.py score reviewer-A-final.json reviewer-B-final.json. The private report lists agreement, direct-comparison errors and pairs requiring adjudication.</p>');
+          break;
+        }
         case "witness":
           witnessDialog();
           break;

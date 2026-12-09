@@ -78,6 +78,24 @@ def handler(seed, workspace, token):
             if not self.trusted():
                 return self.send(403, {"error": "Use the local loopback address."})
             url = urlsplit(self.path)
+            study = workspace.path.parent / "pilot-01"
+            if url.path == "/api/validation":
+                return self.send(
+                    200,
+                    {
+                        "ready": all(
+                            (study / f"reviewer-{slot}.html").is_file()
+                            for slot in ("A", "B")
+                        )
+                    },
+                )
+            if url.path in ("/packets/A", "/packets/B"):
+                path = study / f"reviewer-{url.path[-1]}.html"
+                if path.is_file():
+                    return self.send(200, path.read_bytes(), "application/octet-stream")
+                return self.send(
+                    404, {"error": "Prepare the local study packets first."}
+                )
             if url.path in STATIC:
                 name, mime = STATIC[url.path]
                 return self.send(200, (ROOT / "web" / name).read_bytes(), mime)
