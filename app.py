@@ -1,4 +1,4 @@
-"""Run the private workbench or replay its audits from the command line."""
+"""Run the local-first workbench or replay its audits from the command line."""
 
 import argparse
 import csv

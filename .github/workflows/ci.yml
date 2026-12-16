@@ -1,0 +1,24 @@
+name: RNA-LNP Measurement Audit CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run full unit test suite
+        run: python -m unittest discover -s tests -v
+      - name: Validate catalogs and SHA-256 audit packet replay
+        run: |
+          python app.py validate
+          python app.py compare LI01 LI02 --out /tmp/li01_li02.audit.json
+          python app.py verify /tmp/li01_li02.audit.json
+          python blind_review.py prepare --run /tmp/pilot-smoke

@@ -1,6 +1,6 @@
 Triloom Bio · RNA–LNP Measurement Audit
 
-A private Python workbench for deciding whether two published measurements of RNA loading have a common numerical interpretation. The opening case pairs the RiboGreen and particle-population rows in Li et al., Table 2. Both results describe the same preparation. Only one counts particles.
+A local-first Python workbench for deciding whether two published measurements of RNA loading have a common numerical interpretation. The opening case pairs the RiboGreen and particle-population rows in Li et al., Table 2. Both results describe the same preparation. Only one counts particles.
 
 Independent validation pilot
 
